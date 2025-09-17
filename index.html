@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI-IoT B2D Paralysis Care — Simulation</title>
+
+  <!-- Chart.js (for charts) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>AI-IoT B2D Paralysis Care</h1>
+      <p class="subtitle">Simulation • Evolving Neural Network • Brain-to-Device (B2D)</p>
+    </div>
+    <nav>
+      <button id="toggleTheme">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Left column: Simulation controls & status -->
+    <section class="panel controls">
+      <h2>Simulation Controls</h2>
+
+      <div class="row">
+        <label>Start / Stop Simulation</label>
+        <div>
+          <button id="startSim">Start</button>
+          <button id="stopSim" disabled>Stop</button>
+        </div>
+      </div>
+
+      <div class="row sliders">
+        <label>EEG Signal Intensity</label>
+        <input id="eegIntensity" type="range" min="1" max="10" value="5" />
+      </div>
+
+      <div class="row">
+        <label>Emotion:</label>
+        <select id="emotionSelect">
+          <option value="neutral">Neutral</option>
+          <option value="happy">Happy</option>
+          <option value="stressed">Stressed</option>
+          <option value="sleepy">Sleepy</option>
+        </select>
+      </div>
+
+      <h3>Device Controls (Simulated)</h3>
+      <div class="device-grid">
+        <div class="device-card">
+          <div>Fan</div>
+          <label class="switch">
+            <input type="checkbox" id="deviceFan" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="device-card">
+          <div>Light</div>
+          <label class="switch">
+            <input type="checkbox" id="deviceLight" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="device-card">
+          <div>Emergency Alert</div>
+          <button id="sendAlert">Send</button>
+        </div>
+      </div>
+
+      <div class="status-box">
+        <h4>System Status</h4>
+        <ul id="statusLog">
+          <li>Ready</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Middle column: EEG canvas + realtime charts -->
+    <section class="panel visualization">
+      <h2>Sensor Visualization</h2>
+
+      <div class="viz-row">
+        <div class="card">
+          <h4>EEG Waveform (Simulated)</h4>
+          <canvas id="eegCanvas" width="800" height="140"></canvas>
+        </div>
+      </div>
+
+      <div class="viz-row two">
+        <div class="card">
+          <h4>Emotion Confidence</h4>
+          <canvas id="emotionChart"></canvas>
+        </div>
+
+        <div class="card">
+          <h4>Evolving Model Accuracy</h4>
+          <canvas id="accuracyChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right column: Logs, ML tuning, explanation -->
+    <section class="panel info">
+      <h2>Model & Data</h2>
+
+      <div class="card small">
+        <h4>Fusion Decision</h4>
+        <p id="fusionDecision">No action yet.</p>
+      </div>
+
+      <div class="card small">
+        <h4>Quick Notes</h4>
+        <ul>
+          <li>EEG stream: simulated using sin + noise.</li>
+          <li>Emotion detection: mock confidence scores updated realtime.</li>
+          <li>Evolving NN: simulated incremental accuracy (shows learning).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Activity Log</h4>
+        <div class="log" id="activityLog"></div>
+      </div>
+
+      <div class="card">
+        <h4>How to use (for presentation)</h4>
+        <ol>
+          <li>Click <strong>Start</strong> to begin simulation.</li>
+          <li>Change Emotion or EEG intensity to show adaptive actions.</li>
+          <li>Toggle devices to simulate IoT actuation.</li>
+          <li>Use "Send" to showcase emergency flow.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>Demo — not a medical device. Prototype simulation for presentation purposes.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
